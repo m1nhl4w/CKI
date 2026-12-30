@@ -1351,6 +1351,90 @@
       gap: 5px;
     }
 
+    /* OBJECT A2: TACTILE PRACTICE STOPWATCH / PACING TIMER */
+    .pacer-box {
+      background: var(--s-sheet-alt);
+      border: 1px solid var(--s-border-mid);
+      border-radius: var(--p-r-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pacer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pacer-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .pacer-pre-btn {
+      min-height: 30px;
+      padding: 3px 4px;
+      border-radius: 5px;
+      border: 1px solid var(--s-border-subtle);
+      background: var(--s-sheet-bg);
+      color: var(--s-ink-muted);
+      font-family: var(--p-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease, border-color var(--p-dur-fast) ease;
+    }
+    .pacer-pre-btn:hover { color: var(--s-ink-primary); border-color: var(--s-border-strong); }
+    .pacer-pre-btn.active {
+      background: var(--s-control-active);
+      color: var(--s-accent);
+      border-color: var(--s-accent-bd);
+    }
+    .pacer-screen {
+      background: var(--s-sheet-bg);
+      border: 1px solid var(--s-border-mid);
+      border-radius: 6px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pacer-digits {
+      font-family: var(--p-font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--s-ink-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .pacer-digits.running { color: var(--s-accent); }
+    .pacer-digits.urgent { color: var(--s-danger); }
+    .pacer-stage {
+      font-size: 12px;
+      color: var(--s-ink-secondary);
+      line-height: 1.35;
+      text-align: right;
+    }
+    .pacer-bar {
+      height: 5px;
+      border-radius: var(--p-r-pill);
+      background: var(--s-track);
+      overflow: hidden;
+    }
+    .pacer-bar-fill {
+      height: 100%;
+      background: var(--s-accent);
+      transition: width 0.3s linear;
+    }
+    .pacer-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+    }
+
     /* OBJECT B: RULER-CROWNED PAPER TALLY LEDGER */
     .tally-ledger {
       position: relative;
@@ -1761,6 +1845,85 @@
     }
     .looseleaf-pad:focus { border-color: var(--s-accent); }
 
+    /* Interactive Physics 40-Prompt Specification Blueprint (Full-Width Span) */
+    .clipped-doc.span-full { grid-column: 1 / -1; }
+    .phys-spec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-right: 26px;
+    }
+    .phys-spec-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .spec-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--s-border-subtle);
+      border-radius: var(--p-r-sm);
+      background: var(--s-sheet-bg);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.1px;
+      min-width: 660px;
+    }
+    .spec-table th {
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--s-ink-muted);
+      background: var(--s-sheet-alt);
+      border-bottom: 1px solid var(--s-border-mid);
+      white-space: nowrap;
+    }
+    .spec-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--s-border-subtle);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table tr.spec-mastered { opacity: 0.54; }
+    .spec-table tr.spec-mastered .spec-lesson-title {
+      text-decoration: line-through;
+      color: var(--s-ink-muted);
+    }
+    .spec-qpill {
+      display: inline-block;
+      font-family: var(--p-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      margin: 1px 3px 1px 0;
+      border-radius: 3px;
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      color: var(--s-ink-secondary);
+      white-space: nowrap;
+    }
+    .spec-qpill.q-vd {
+      color: var(--sub-ly-ink);
+      border-color: var(--sub-ly-bd);
+      background: var(--sub-ly-hl);
+    }
+    .spec-qpill.q-vdc {
+      color: var(--sub-exam-ink);
+      border-color: var(--sub-exam-bd);
+      background: var(--sub-exam-hl);
+    }
+    .notes-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
     /* =========================================================================
        TAB 4: BALANCED 2x2 ARCHITECTURAL GRID & FROSTED ACRYLIC RULERS
        ========================================================================= */
@@ -1960,6 +2123,7 @@
 
     @media (max-width: 840px) {
       .tactics-grid { grid-template-columns: 1fr; }
+      .notes-dual-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
@@ -1993,6 +2157,7 @@
       .seg-btn { padding: 4px 8px; font-size: 12px; min-height: 30px; }
       .toolbar-left .btn { padding: 4px 9px; font-size: 12px; min-height: 34px; }
       .mob-search-toggle { display: inline-flex; padding: 4px 8px !important; }
+      #btnJumpToday { display: none; }
       .toolbar-right { display: none; width: 100%; }
       .toolbar-right.mob-open { display: flex; }
       .toolbar-right .desk-input { flex: 1; min-width: 0; width: auto !important; font-size: 15px; }
@@ -2129,6 +2294,7 @@
                 <button type="button" class="seg-btn active" id="modeFocusBtn">Xem từng ngày</button>
                 <button type="button" class="seg-btn" id="modeAllBtn">Cả 12 ngày</button>
               </div>
+              <button type="button" class="btn" id="btnJumpToday" title="Phím tắt T — Nhảy về ngày hôm nay & ca đang học">Ca hiện tại</button>
               <button type="button" class="btn" id="btnHideDone">Ẩn ca xong</button>
               <button type="button" class="btn mob-search-toggle" id="btnMobSearch" aria-label="Mở ô tìm kiếm và đặt lại" aria-expanded="false">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -2182,8 +2348,35 @@
                 <ul class="postit-list">
                   <li><strong style="color:var(--s-ink-primary);">30/12–03/01:</strong> thức tới <strong style="color:var(--s-ink-primary);">00:30</strong>, ngủ 4.5h + trưa 25p.</li>
                   <li><strong style="color:var(--s-ink-primary);">Từ tối 04/01:</strong> ngủ <strong style="color:var(--s-ink-primary);">22:00/22:30</strong> (6–6.5h).</li>
+                  <li><strong style="color:var(--sub-ly-ink);">Ma trận Lý mới:</strong> 18 MCQ (4.5đ), 4 Đ/S (4đ), 6 TLN (1.5đ) — Bài 1–13.</li>
                   <li>Ngưng cà phê/trà đậm sau <strong style="color:var(--s-ink-primary);">14:00</strong>.</li>
                 </ul>
+              </div>
+
+              <!-- OBJECT A2: BẤM GIỜ LUYỆN ĐỀ (EXAM PACING TIMER) -->
+              <div class="pacer-box" aria-label="Đồng hồ bấm giờ luyện đề">
+                <div class="pacer-top">
+                  <h3 style="font-size:14.5px; display:inline-flex; align-items:center; gap:6px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 2h4"/></svg>
+                    Bấm giờ luyện đề
+                  </h3>
+                  <span id="pacerMetaLbl" class="tabular" style="font-size:11.5px; color:var(--sub-ly-ink); font-weight:700;">Lý ép tốc 35p</span>
+                </div>
+                <div class="pacer-presets" role="group" aria-label="Chọn thời lượng đề">
+                  <button type="button" class="pacer-pre-btn active" data-pacer-min="35">35p Lý</button>
+                  <button type="button" class="pacer-pre-btn" data-pacer-min="45">45p Thi</button>
+                  <button type="button" class="pacer-pre-btn" data-pacer-min="60">60p Anh</button>
+                  <button type="button" class="pacer-pre-btn" data-pacer-min="90">90p Toán</button>
+                </div>
+                <div class="pacer-screen">
+                  <div id="pacerDigits" class="pacer-digits">35:00</div>
+                  <div id="pacerStage" class="pacer-stage">Sẵn sàng<br><span style="color:var(--s-ink-muted); font-size:11px;">18 MCQ → 4 Đ/S → 6 TLN</span></div>
+                </div>
+                <div class="pacer-bar"><div id="pacerFill" class="pacer-bar-fill" style="width:100%;"></div></div>
+                <div class="pacer-actions">
+                  <button type="button" class="btn active" id="btnPacerToggle">Bắt đầu bấm giờ</button>
+                  <button type="button" class="btn" id="btnPacerReset" aria-label="Đặt lại đồng hồ bấm giờ">Đặt lại</button>
+                </div>
               </div>
 
               <!-- OBJECT B: RULER-CROWNED TALLY LEDGER -->
@@ -2283,6 +2476,37 @@
         <!-- ========== TAB 3: ĐỀ CƯƠNG & GHI CHÚ ========== -->
         <section id="tab-matrix" class="tab-panel" role="tabpanel">
           <div class="matrix-grid">
+            <!-- 1. VẬT LÍ 12 CB — OFFICIAL CHUYÊN HUỲNH MẪN ĐẠT MATRIX -->
+            <article class="clipped-doc">
+              <span class="steel-clip" aria-hidden="true"></span>
+              <div class="doc-top">
+                <div>
+                  <h3 style="font-size:16px;">Vật lí CB — 45 phút</h3>
+                  <div style="font-size:12.8px; color:var(--s-ink-muted); margin-top:3px;">28 câu (40 lệnh): 18 MCQ (4.5đ), 4 Đ/S (4đ), 6 TLN (1.5đ)</div>
+                </div>
+                <span class="subj-chip sub-ly">T3 05/01</span>
+              </div>
+              <div>
+                <div class="weight-bar" style="margin-bottom:8px;">
+                  <div style="width:53.8%; background:var(--sub-ly-ink);"></div>
+                  <div style="width:46.2%; background:var(--sub-hoa-ink);"></div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:12.2px; color:var(--s-ink-secondary);">
+                  <span><strong style="color:var(--sub-ly-ink);">53.8%</strong> Vật lí nhiệt (22 lệnh)</span>
+                  <span><strong style="color:var(--sub-hoa-ink);">46.2%</strong> Khí lí tưởng (18 lệnh)</span>
+                </div>
+              </div>
+              <ul class="doc-bullets">
+                <li><strong style="color:var(--s-ink-primary);">Vật lí nhiệt (Bài 1–7):</strong> 10 MCQ (TN 1–10), <strong>ĐS 1 & ĐS 2</strong>, 4 câu TLN (<strong>TLN 1, 3</strong> VD; <strong>TLN 2 STEM sôi nước & TLN 4</strong> VDC).</li>
+                <li><strong style="color:var(--s-ink-primary);">Khí lí tưởng (Bài 8–13):</strong> 8 MCQ (TN 11–18, có <strong>TN 13 & 18</strong> VD), <strong>ĐS 3 & ĐS 4</strong> (ý <strong>4d</strong> bơm khí/đồ thị VDC), <strong>TLN 5</strong> (v_rms, Wđ) & <strong>TLN 6</strong> (VDC).</li>
+                <li><strong style="color:var(--s-ink-primary);">Tỉ lệ nhận thức:</strong> 40% NB (16 lệnh) | 30% TH (12 lệnh) | 20% VD (8 lệnh) | 10% VDC (4 lệnh: <code>TLN 2, TLN 4, ĐS 4d, TLN 6</code>).</li>
+              </ul>
+              <div class="trap-callout">
+                <strong>Hay sai:</strong> Quên đổi <code>°C → K</code> (+273) ở khí lí tưởng và <code>Wđ = 1.5kT</code>; ngược dấu <code>A, Q</code> trong <code>ΔU = A + Q</code>; đồ thị đẳng quá trình trục <code>t (°C)</code> không qua gốc O; đổi sót <code>g → kg</code>, <code>lít/cm³ → m³</code>.
+              </div>
+            </article>
+
+            <!-- 2. TOÁN HỌC -->
             <article class="clipped-doc">
               <span class="steel-clip" aria-hidden="true"></span>
               <div class="doc-top">
@@ -2314,6 +2538,7 @@
               </div>
             </article>
 
+            <!-- 3. TIẾNG ANH CB -->
             <article class="clipped-doc">
               <span class="steel-clip" aria-hidden="true"></span>
               <div class="doc-top">
@@ -2347,6 +2572,7 @@
               </div>
             </article>
 
+            <!-- 4. ĐỊA LÍ CB -->
             <article class="clipped-doc">
               <span class="steel-clip" aria-hidden="true"></span>
               <div class="doc-top">
@@ -2368,6 +2594,7 @@
               </div>
             </article>
 
+            <!-- 5. NGỮ VĂN -->
             <article class="clipped-doc">
               <span class="steel-clip" aria-hidden="true"></span>
               <div class="doc-top">
@@ -2387,6 +2614,7 @@
               </div>
             </article>
 
+            <!-- 6. LỊCH SỬ CB -->
             <article class="clipped-doc">
               <span class="steel-clip" aria-hidden="true"></span>
               <div class="doc-top">
@@ -2406,29 +2634,60 @@
               </div>
             </article>
 
-            <article class="clipped-doc">
+            <!-- 7. FULL-WIDTH INTERACTIVE BẢN ĐẶC TẢ 40 LỆNH HỎI VẬT LÍ 12 CB (CHUYÊN HUỲNH MẪN ĐẠT) -->
+            <article class="clipped-doc span-full">
+              <span class="steel-clip" aria-hidden="true"></span>
+              <div class="phys-spec-head">
+                <div>
+                  <h3 style="font-size:16px;">Bản đặc tả 40 lệnh hỏi Vật lí 12 CB (THPT Chuyên Huỳnh Mẫn Đạt)</h3>
+                  <div style="font-size:12.8px; color:var(--s-ink-muted); margin-top:3px;">Đánh dấu từng cụm bài khi đã nắm chắc công thức, thí nghiệm STEM và dạng câu VD/VDC</div>
+                </div>
+                <div class="phys-spec-badges">
+                  <span id="physSpecProg" class="subj-chip sub-ly tabular">0/7 cụm đã chắc</span>
+                  <span class="spec-qpill">NB / TH</span>
+                  <span class="spec-qpill q-vd">VD (20%)</span>
+                  <span class="spec-qpill q-vdc">VDC (10%)</span>
+                </div>
+              </div>
+              <div class="spec-table-wrap">
+                <table class="spec-table" aria-label="Bảng đặc tả chi tiết Vật lí 12 Cơ Bản">
+                  <thead>
+                    <tr>
+                      <th style="width:36px;">Chắc</th>
+                      <th style="width:225px;">Cụm bài (26 tiết)</th>
+                      <th style="width:74px;">Tỉ trọng</th>
+                      <th style="width:230px;">Vị trí câu trong đề</th>
+                      <th>Trọng tâm kiến thức, công thức & STEM cần thuộc</th>
+                    </tr>
+                  </thead>
+                  <tbody id="physSpecBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- 8. FULL-WIDTH SỔ GHI CHÚ ĐỀ CƯƠNG HÓA HỌC & SỔ BẪY CÁ NHÂN -->
+            <article class="clipped-doc span-full">
               <span class="steel-clip" aria-hidden="true"></span>
               <div class="doc-top">
                 <div>
-                  <h3 style="font-size:16px;">Ghi chú Ma trận Lý & Hóa</h3>
-                  <div style="font-size:12.8px; color:var(--s-ink-muted); margin-top:3px;">Điền ngay khi trường phát đề cương (tự động lưu)</div>
+                  <h3 style="font-size:16px;">Sổ ghi chú Ma trận Hóa học & Sổ bẫy cá nhân</h3>
+                  <div style="font-size:12.8px; color:var(--s-ink-muted); margin-top:3px;">Tự động lưu trên trình duyệt ngay khi gõ</div>
                 </div>
-                <div style="display:flex; gap:5px;">
-                  <span class="subj-chip sub-ly">Lý</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span id="noteSyncStatus" style="font-size:12px; color:var(--s-ok); font-weight:700;">Đã đồng bộ</span>
                   <span class="subj-chip sub-hoa">Hóa</span>
+                  <span class="subj-chip sub-ly">Sổ bẫy</span>
                 </div>
               </div>
-              <div>
-                <label for="noteLy" style="display:block; font-size:12.8px; font-weight:700; color:var(--sub-ly-ink); margin-bottom:5px;">Vật lí CB (30 đề — mục tiêu 9.5–10)</label>
-                <textarea id="noteLy" class="looseleaf-pad" placeholder="Ghi giới hạn chương, số câu MCQ / Đúng-Sai / TLN..."></textarea>
-              </div>
-              <div>
-                <label for="noteHoa" style="display:block; font-size:12.8px; font-weight:700; color:var(--sub-hoa-ink); margin-bottom:5px;">Hóa học CB (bắt buộc CK ≥ 9.25)</label>
-                <textarea id="noteHoa" class="looseleaf-pad" placeholder="Ghi phạm vi bài, dạng toán hiệu suất, bẫy lý thuyết đếm..."></textarea>
-              </div>
-              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--s-ink-muted); margin-top:auto;">
-                <span>Lưu cục bộ trên trình duyệt</span>
-                <span id="noteSyncStatus" style="color:var(--s-ok); font-weight:700;">Đã đồng bộ</span>
+              <div class="notes-dual-grid">
+                <div>
+                  <label for="noteHoa" style="display:block; font-size:12.8px; font-weight:700; color:var(--sub-hoa-ink); margin-bottom:5px;">Hóa học CB (chờ ma trận trường — bắt buộc CK ≥ 9.25)</label>
+                  <textarea id="noteHoa" class="looseleaf-pad" placeholder="Ghi giới hạn bài Hóa, số câu MCQ / Đúng-Sai / TLN, dạng hiệu suất, lý thuyết đếm..."></textarea>
+                </div>
+                <div>
+                  <label for="noteLy" style="display:block; font-size:12.8px; font-weight:700; color:var(--sub-ly-ink); margin-bottom:5px;">Sổ bẫy Vật lí & các môn (lỗi sai từ 30 đề Lý, Toán, Địa)</label>
+                  <textarea id="noteLy" class="looseleaf-pad" placeholder="Ghi nhanh các mệnh đề Đúng/Sai vừa bị gài, quy ước dấu ΔU = A + Q, lỗi đổi đơn vị..."></textarea>
+                </div>
               </div>
             </article>
           </div>
@@ -2444,32 +2703,32 @@
               </div>
               <div>
                 <div class="ruler-title-row">
-                  <span>Đề 45 phút (Lý, Hóa, Địa, Sử)</span>
+                  <span>Đề 45p (Vật lí: 18 MCQ, 4 Đ/S, 6 TLN)</span>
                   <span class="tabular" style="font-size:12px; color:var(--s-ink-muted); white-space:nowrap;">+5p phát đề</span>
                 </div>
                 <div class="acrylic-ruler">
                   <div class="ruler-scale-nums" aria-hidden="true">
                     <span class="at-start">0p</span>
-                    <span style="left:22%;">10p</span>
-                    <span style="left:60%;">27p</span>
-                    <span style="left:87%;">39p</span>
+                    <span style="left:24.4%;">11p</span>
+                    <span style="left:62.2%;">28p</span>
+                    <span style="left:88.9%;">40p</span>
                     <span class="at-end">45p</span>
                   </div>
                   <div class="pace-track">
-                    <div class="pace-seg" style="width:22%; background:#86c0f8;">10p</div>
-                    <div class="pace-seg" style="width:38%; background:#f1b675;">17p</div>
-                    <div class="pace-seg" style="width:27%; background:#c8aaf6;">12p</div>
-                    <div class="pace-seg" style="width:13%; background:#79d4a8;">6p</div>
+                    <div class="pace-seg" style="width:24.4%; background:#86c0f8;">11p</div>
+                    <div class="pace-seg" style="width:37.8%; background:#f1b675;">17p</div>
+                    <div class="pace-seg" style="width:26.7%; background:#c8aaf6;">12p</div>
+                    <div class="pace-seg" style="width:11.1%; background:#79d4a8;">5p</div>
                   </div>
                 </div>
                 <div class="pace-legend">
-                  <span class="leg-item"><span class="leg-sq" style="background:#86c0f8;"></span>MCQ 10p</span>
-                  <span class="leg-item"><span class="leg-sq" style="background:#f1b675;"></span>Đúng/Sai 17p</span>
-                  <span class="leg-item"><span class="leg-sq" style="background:#c8aaf6;"></span>TLN 12p</span>
-                  <span class="leg-item"><span class="leg-sq" style="background:#79d4a8;"></span>Soát 6p</span>
+                  <span class="leg-item"><span class="leg-sq" style="background:#86c0f8;"></span>18 MCQ 11p</span>
+                  <span class="leg-item"><span class="leg-sq" style="background:#f1b675;"></span>4 Đúng/Sai 17p</span>
+                  <span class="leg-item"><span class="leg-sq" style="background:#c8aaf6;"></span>6 TLN 12p</span>
+                  <span class="leg-item"><span class="leg-sq" style="background:#79d4a8;"></span>Soát 5p</span>
                 </div>
                 <p style="margin:8px 0 0; font-size:13.2px; color:var(--s-ink-secondary); line-height:1.58;">
-                  5 phút phát đề nhẩm trước 5–7 câu Nhận biết. Phần I câu nào quá 45s đánh dấu (*) bỏ qua ngay để giữ trọn 17 phút cho 16 ý Đúng/Sai.
+                  5p phát đề nhẩm trước 6–8 câu NB. Riêng Vật lí (6 TLN chỉ 1.5đ = 0.25đ/câu): làm <code>TLN 1, 3, 5</code> (VD) trước, để <code>TLN 2, 4, 6</code> và ý <code>ĐS 4d</code> (VDC) xử lý sau cùng.
                 </p>
               </div>
               <div style="border-top:1px solid var(--s-border-subtle); padding-top:14px;">
@@ -2663,6 +2922,7 @@
       var KEY_SCORES = "ck1_12t1_v4_scores";
       var KEY_NOTES  = "ck1_12t1_v4_notes";
       var KEY_THEME  = "ck1_12t1_v6_theme";
+      var KEY_PHYS_SPEC = "ck1_12t1_v12_phys_spec";
 
       var mem = {};
       function load(key, fallback) {
@@ -2764,10 +3024,10 @@
             { id: "v4_02_2", slot: "early", clock: "05:10–06:45", subj: "ly",    papers: 2, title: "Vật lí: Đề #1, #2 (35p/đề)", cue: "Đánh dấu câu phân vân để trưa chữa" },
             { id: "v4_02_3", slot: "morn",  clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Văn, HĐTN, Anh" },
             { id: "v4_02_4", slot: "morn",  clock: "10:45–11:35", subj: "vact",  papers: 1, title: "V-ACT #1 (bài 29/12)" },
-            { id: "v4_02_5", slot: "noon",  clock: "11:40–12:45", subj: "ly",    papers: 0, title: "Chữa Vật lí", topic: "32 ý Đúng/Sai Đề #1–2", meta: "ghi sổ lỗi", cue: "Ăn trưa, ngủ 25p (13:05–13:30)" },
+            { id: "v4_02_5", slot: "noon",  clock: "11:40–12:45", subj: "ly",    papers: 0, title: "Chữa Vật lí", topic: "32 ý Đúng/Sai Đề #1–2 (dấu ΔU = A + Q & đổi °C ↔ K)", meta: "ghi sổ lỗi", cue: "Ăn trưa, ngủ 25p (13:05–13:30)" },
             { id: "v4_02_6", slot: "aft",   clock: "13:45–17:00", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học bù chiều" },
             { id: "v4_02_7", slot: "aft",   clock: "17:15–19:00", subj: "hoa",   papers: 1, title: "Bù Hóa học + Đề #1", topic: "Phản ứng dễ nhầm & Đề Hóa #1", meta: "55p ôn nền, 45p làm đề" },
-            { id: "v4_02_8", slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm", cue: "Hỏi phạm vi đề CK1" },
+            { id: "v4_02_8", slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" },
             { id: "v4_02_9", slot: "late",  clock: "21:30–23:35", subj: "ly",    papers: 3, title: "Vật lí: Đề #3, #4, #5 (35p/đề)", cue: "Khoanh câu sai để sáng mai chữa" },
             { id: "v4_02_10", slot: "late", clock: "23:35–00:25", subj: "hoa",   papers: 0, title: "Chữa Hóa #1", topic: "Lỗi tính toán & bảng phản ứng" },
             { id: "v4_02_11", slot: "late", clock: "00:30–05:00", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 4.5h (3 chu kỳ REM)" }
@@ -2779,10 +3039,10 @@
           sleepNote: "Ngủ 00:30–05:00 (4.5h + trưa 25p)",
           tasks: [
             { id: "v4_03_1", slot: "early", clock: "05:00–05:50", subj: "ielts", papers: 1, title: "Tự học IELTS (50p)" },
-            { id: "v4_03_2", slot: "early", clock: "05:55–06:55", subj: "ly",    papers: 1, title: "Vật lí: Đề #6 + chữa bài", topic: "Đúng/Sai Đề #3–6" },
+            { id: "v4_03_2", slot: "early", clock: "05:55–06:55", subj: "ly",    papers: 1, title: "Vật lí: Đề #6 + chữa #3–5", topic: "Bài 1–3: Chuyển thể, dấu A & Q trong ΔU = A + Q (ĐS 1, TLN 1)" },
             { id: "v4_03_3", slot: "morn",  clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Toán, Lịch sử" },
             { id: "v4_03_4", slot: "morn",  clock: "10:45–11:35", subj: "vact",  papers: 1, title: "V-ACT #2 (bài 30/12)", cue: "Ăn trưa, ngủ 25p trước khi đi cà phê" },
-            { id: "v4_03_5", slot: "aft",   clock: "12:30–15:10", subj: "ly",    papers: 3, title: "Cà phê: Vật lí Đề #7, #8, #9", topic: "Chữa kỹ các ý bẫy Đúng/Sai", meta: "35p/đề" },
+            { id: "v4_03_5", slot: "aft",   clock: "12:30–15:10", subj: "ly",    papers: 3, title: "Cà phê: Vật lí Đề #7, #8, #9", topic: "Bài 4–7: mcΔt, λm, Lm, STEM sôi nước & cân bằng nhiệt (ĐS 2, TLN 2–4)", meta: "35p/đề" },
             { id: "v4_03_6", slot: "aft",   clock: "15:15–16:15", subj: "dia",   papers: 1, title: "Địa lí: Đề #1", topic: "Chủ đề 3–4: Đô thị hóa & Cơ cấu kinh tế" },
             { id: "v4_03_7", slot: "aft",   clock: "16:20–17:15", subj: "hoa",   papers: 1, title: "Hóa học: Đề #2 (40p)" },
             { id: "v4_03_8", slot: "eve",   clock: "17:45–19:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-dung", labelOverride: "Học thêm", title: "Toán thầy Dũng" },
@@ -2796,15 +3056,15 @@
           focusLine: "Nghỉ lễ trên trường: 6 đề Lý (#12–17), Địa #2, Hóa #3, Toán #1, tối học thêm Lý",
           sleepNote: "Ngủ 00:30–05:00 (4.5h + trưa 25p)",
           tasks: [
-            { id: "v4_04_1", slot: "early", clock: "05:00–07:20", subj: "ly",    papers: 2, title: "Vật lí: Đề #12, #13", topic: "Lý thuyết hiện tượng dễ nhầm" },
+            { id: "v4_04_1", slot: "early", clock: "05:00–07:20", subj: "ly",    papers: 2, title: "Vật lí: Đề #12, #13", topic: "Bài 8–11: Brown, STEM Boyle, Charles & đồ thị p-V-T (ĐS 3, ĐS 4)" },
             { id: "v4_04_2", slot: "morn",  clock: "07:30–08:20", subj: "vact",  papers: 1, title: "V-ACT #3 (bài 31/12)" },
             { id: "v4_04_3", slot: "morn",  clock: "08:30–09:35", subj: "ielts", papers: 1, title: "Tự học IELTS (65p)" },
             { id: "v4_04_4", slot: "morn",  clock: "09:45–11:15", subj: "dia",   papers: 1, title: "Địa lí: Đề #2", topic: "Chủ đề 5: Phát triển nông nghiệp (đủ 5 chủ đề)" },
             { id: "v4_04_5", slot: "noon",  clock: "11:25–12:45", subj: "hoa",   papers: 1, title: "Hóa học: Đề #3", topic: "Tổng hợp bẫy lý thuyết Hóa", meta: "40p làm đề", cue: "Ăn trưa, ngủ 25p (13:10–13:35)" },
-            { id: "v4_04_6", slot: "aft",   clock: "13:40–16:10", subj: "ly",    papers: 2, title: "Vật lí: Đề #14, #15", topic: "Làm lại câu sai Đúng/Sai #1–13" },
+            { id: "v4_04_6", slot: "aft",   clock: "13:40–16:10", subj: "ly",    papers: 2, title: "Vật lí: Đề #14, #15", topic: "Bài 9–11 & 13: Bơm khí, khí cầu, bình thông nhau (ĐS 4d & TLN 6 VDC)" },
             { id: "v4_04_7", slot: "aft",   clock: "16:20–18:55", subj: "toan",  papers: 1, title: "Toán: Đề #1 (22 câu)", topic: "Thống kê ghép nhóm & 3 câu Oxyz TLN", meta: "bấm giờ 90p" },
             { id: "v4_04_8", slot: "eve",   clock: "19:30–21:15", subj: "fixed", papers: 0, isMandatory: true, subCls: "sub-lythem", labelOverride: "Học thêm", title: "Lý học thêm" },
-            { id: "v4_04_9", slot: "late",  clock: "21:30–23:35", subj: "ly",    papers: 2, title: "Vật lí: Đề #16, #17", topic: "Ôn dạng bài vừa học thêm" },
+            { id: "v4_04_9", slot: "late",  clock: "21:30–23:35", subj: "ly",    papers: 2, title: "Vật lí: Đề #16, #17", topic: "Bài 12: p = (1/3)nmv², Wđ = (3/2)kT & tốc độ v_rms (TLN 5)" },
             { id: "v4_04_10", slot: "late", clock: "23:40–00:25", subj: "hoa",   papers: 0, title: "Chữa Hóa #3", topic: "Lỗi tính toán & lý thuyết đếm" },
             { id: "v4_04_11", slot: "late", clock: "00:30–05:00", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 4.5h (3 chu kỳ REM)" }
           ]
@@ -2814,11 +3074,11 @@
           focusLine: "Sáng học online, chiều Lý #20–21 + Địa #3 + Hóa #4, tối Toán #2 & Anh #3–5",
           sleepNote: "Ngủ 00:30–05:00 (4.5h + trưa 25p)",
           tasks: [
-            { id: "v4_05_1", slot: "early", clock: "05:00–06:50", subj: "ly",    papers: 2, title: "Vật lí: Đề #18, #19", topic: "12 MCQ dưới 9p & chữa Đúng/Sai" },
+            { id: "v4_05_1", slot: "early", clock: "05:00–06:50", subj: "ly",    papers: 2, title: "Vật lí: Đề #18, #19", topic: "18 câu MCQ dưới 11p & chữa 4 câu Đúng/Sai" },
             { id: "v4_05_2", slot: "morn",  clock: "07:00–10:35", subj: "fixed", papers: 0, isMandatory: true, labelOverride: "Trường", title: "Học online: Toán chuyên, Anh, SH" },
             { id: "v4_05_3", slot: "morn",  clock: "10:45–11:35", subj: "vact",  papers: 1, title: "V-ACT #4 (bài 01/01)" },
             { id: "v4_05_4", slot: "noon",  clock: "11:45–12:45", subj: "ielts", papers: 1, title: "Tự học IELTS (60p)", cue: "Ăn trưa, ngủ 25p (13:15–13:40)" },
-            { id: "v4_05_5", slot: "aft",   clock: "13:45–16:20", subj: "ly",    papers: 2, title: "Vật lí: Đề #20, #21", topic: "Làm lại câu sai Đề #14–19" },
+            { id: "v4_05_5", slot: "aft",   clock: "13:45–16:20", subj: "ly",    papers: 2, title: "Vật lí: Đề #20, #21", topic: "4 câu VDC (TLN 2, TLN 4, ĐS 4d, TLN 6) & câu sai #14–19" },
             { id: "v4_05_6", slot: "aft",   clock: "16:30–17:35", subj: "dia",   papers: 1, title: "Địa lí: Đề #3", topic: "Phân biệt tỉ trọng (%) và quy mô" },
             { id: "v4_05_7", slot: "aft",   clock: "17:45–18:50", subj: "hoa",   papers: 1, title: "Hóa học: Đề #4", topic: "Bài toán hiệu suất & làm tròn TLN" },
             { id: "v4_05_8", slot: "eve",   clock: "19:30–21:45", subj: "toan",  papers: 1, title: "Toán: Đề #2 (22 câu)", topic: "Ứng dụng đạo hàm: Cực trị, tiệm cận, đồ thị" },
@@ -2831,13 +3091,13 @@
           focusLine: "Cà phê 09:00–15:00, lên 28 đề Lý, tối Toán #3 & Sử #1",
           sleepNote: "Ngủ 00:30–05:00 (4.5h + trưa 25p)",
           tasks: [
-            { id: "v4_06_1", slot: "early", clock: "05:00–07:25", subj: "ly",    papers: 2, title: "Vật lí: Đề #22, #23", topic: "Từ phủ định & điều kiện biên Đúng/Sai" },
+            { id: "v4_06_1", slot: "early", clock: "05:00–07:25", subj: "ly",    papers: 2, title: "Vật lí: Đề #22, #23", topic: "Đồ thị chuyển thể, đồ thị đẳng quá trình (°C vs K) & bẫy Đ/S" },
             { id: "v4_06_2", slot: "morn",  clock: "07:35–08:25", subj: "vact",  papers: 1, title: "V-ACT #5 (bài 02/01)" },
             { id: "v4_06_3", slot: "morn",  clock: "09:00–11:00", subj: "ielts", papers: 1, title: "Cà phê: Tự học IELTS (2h)" },
             { id: "v4_06_4", slot: "noon",  clock: "11:10–12:30", subj: "hoa",   papers: 1, title: "Hóa học: Đề #5 (40p + chữa bài)", cue: "Ăn trưa, ngủ 25p (12:45–13:10)" },
             { id: "v4_06_5", slot: "aft",   clock: "13:15–14:45", subj: "dia",   papers: 1, title: "Địa lí: Đề #4", topic: "Ôn nhanh từ khóa 5 chủ đề" },
-            { id: "v4_06_6", slot: "aft",   clock: "15:15–18:00", subj: "ly",    papers: 3, title: "Vật lí: Đề #24, #25, #26", topic: "Rà sổ lỗi sai Đề #1–23" },
-            { id: "v4_06_7", slot: "eve",   clock: "18:40–21:00", subj: "ly",    papers: 2, title: "Vật lí: Đề #27, #28", topic: "60 mệnh đề Đúng/Sai hay sai" },
+            { id: "v4_06_6", slot: "aft",   clock: "15:15–18:00", subj: "ly",    papers: 3, title: "Vật lí: Đề #24, #25, #26", topic: "Rà sổ lỗi sai Bài 1–13 (Đề #1–23)" },
+            { id: "v4_06_7", slot: "eve",   clock: "18:40–21:00", subj: "ly",    papers: 2, title: "Vật lí: Đề #27, #28", topic: "4 câu Đ/S (2 Nhiệt + 2 Khí) & thứ tự giải 6 câu TLN" },
             { id: "v4_06_8", slot: "late",  clock: "21:10–23:25", subj: "toan",  papers: 1, title: "Toán: Đề #3 (22 câu)", topic: "2 câu thực tiễn Đạo hàm & 3 câu Oxyz TLN" },
             { id: "v4_06_9", slot: "late",  clock: "23:35–00:20", subj: "su",    papers: 1, title: "Lịch sử: Đề #1", topic: "Bài 6 (CMT8) & Bài 7 (Chống Pháp)" },
             { id: "v4_06_10", slot: "late", clock: "00:30–05:00", subj: "fixed", papers: 0, isSleep: true, title: "Ngủ 4.5h (3 chu kỳ REM)" }
@@ -2848,11 +3108,11 @@
           focusLine: "Đủ 30/30 đề Lý, chiều Anh #6–8, tối Văn #1 → ngủ sớm 22:00 trước ngày thi Lý",
           sleepNote: "Ngủ 22:00–04:30 (6.5h + trưa 35p)",
           tasks: [
-            { id: "v4_07_1", slot: "early", clock: "05:00–07:05", subj: "ly",    papers: 1, title: "Vật lí: Đề #29", topic: "Đơn vị SI & làm tròn TLN" },
+            { id: "v4_07_1", slot: "early", clock: "05:00–07:05", subj: "ly",    papers: 1, title: "Vật lí: Đề #29", topic: "Đơn vị SI (kg, m³, Pa, K) & quy tắc làm tròn 6 câu TLN" },
             { id: "v4_07_2", slot: "morn",  clock: "07:20–09:15", subj: "ly",    papers: 1, title: "Vật lí: Đề #30 (07:20–08:05 đúng ca thi)" },
             { id: "v4_07_3", slot: "morn",  clock: "09:30–10:20", subj: "vact",  papers: 1, title: "V-ACT #6 (bài 03/01)" },
             { id: "v4_07_4", slot: "noon",  clock: "10:30–11:45", subj: "ielts", papers: 1, title: "Tự học IELTS (75p)", cue: "Ăn trưa, ngủ 35p (12:25–13:00)" },
-            { id: "v4_07_5", slot: "aft",   clock: "13:15–15:45", subj: "ly",    papers: 0, title: "Ôn lại lỗi sai 30 đề Vật lí" },
+            { id: "v4_07_5", slot: "aft",   clock: "13:15–15:45", subj: "ly",    papers: 0, title: "Ôn lại lỗi sai 30 đề Vật lí", topic: "Dấu ΔU = A + Q, STEM sôi nước & Boyle, bơm khí, v_rms" },
             { id: "v4_07_6", slot: "aft",   clock: "16:00–18:00", subj: "anh",   papers: 3, title: "Tiếng Anh: Đề #6, #7, #8 (có Listening)" },
             { id: "v4_07_7", slot: "eve",   clock: "19:00–20:25", subj: "van",   papers: 1, title: "Ngữ văn: Đọc hiểu + 3 dàn ý", topic: "Nói mỉa, nghịch ngữ, điển cố, BPTT" },
             { id: "v4_07_8", slot: "eve",   clock: "20:35–21:30", subj: "ly",    papers: 0, title: "Đọc tờ A4 Lý & soạn đồ thi", cue: "Casio, bút chì, thẻ học sinh" },
@@ -2961,6 +3221,120 @@
       var scores  = load(KEY_SCORES, {});
       var notes   = load(KEY_NOTES, { ly: "", hoa: "" });
       var theme   = load(KEY_THEME, "sage");
+      var physSpecDone = load(KEY_PHYS_SPEC, {});
+
+      var PHYS_SPEC_CLUSTERS = [
+        {
+          id: "ps_1",
+          lessons: "Bài 1, 2, 3 — Cấu trúc chất, ĐL I NĐLH, Thang nhiệt độ",
+          periods: "6 tiết (10 lệnh)",
+          weight: "23.1%",
+          qItems: [
+            { txt: "TN 1–5", lvl: "nb" },
+            { txt: "ĐS 1a,1b,1c", lvl: "nb" },
+            { txt: "ĐS 1d", lvl: "vd" },
+            { txt: "TLN 1", lvl: "vd" }
+          ],
+          focus: "So sánh khoảng cách/lực tương tác Rắn-Lỏng-Khí; quy ước dấu ΔU = A + Q; chiều truyền nhiệt; đổi T (K) = t (°C) + 273 và 0 K."
+        },
+        {
+          id: "ps_2",
+          lessons: "Bài 4, 5, 6 — Nhiệt dung riêng, Nóng chảy, Hóa hơi (STEM)",
+          periods: "6 tiết (10 lệnh)",
+          weight: "23.1%",
+          qItems: [
+            { txt: "TN 6–10", lvl: "nb" },
+            { txt: "ĐS 2a,2b,2c", lvl: "nb" },
+            { txt: "ĐS 2d", lvl: "vd" },
+            { txt: "TLN 2 (STEM)", lvl: "vdc" }
+          ],
+          focus: "Q = mcΔt, Q = λm, Q = Lm; dụng cụ & bước thí nghiệm đo c, λ, L; đồ thị nhiệt độ – thời gian chuyển thể; xử lí số liệu STEM đo nhiệt độ sôi của nước."
+        },
+        {
+          id: "ps_3",
+          lessons: "Bài 7 — Bài tập tổng hợp Vật lí nhiệt",
+          periods: "2 tiết (2 lệnh)",
+          weight: "7.7%",
+          qItems: [
+            { txt: "TLN 3", lvl: "vd" },
+            { txt: "TLN 4", lvl: "vdc" }
+          ],
+          focus: "TLN 3: cân bằng nhiệt + chuyển thể 1 quá trình. TLN 4 (VDC): phối hợp cân bằng nhiệt + chuyển thể + ΔU = A + Q nhiều giai đoạn thực tế."
+        },
+        {
+          id: "ps_4",
+          lessons: "Bài 8 — Mô hình động học phân tử chất khí",
+          periods: "2 tiết (3 lệnh)",
+          weight: "7.7%",
+          qItems: [
+            { txt: "TN 11, 12", lvl: "nb" },
+            { txt: "TN 13", lvl: "vd" }
+          ],
+          focus: "Chuyển động Brown, các giả thuyết của thuyết ĐHPT, khái niệm khí lí tưởng; giải thích khuếch tán và khí chiếm toàn bộ thể tích bình chứa."
+        },
+        {
+          id: "ps_5",
+          lessons: "Bài 9, 10, 11 — Boyle (STEM), Charles, PT trạng thái KLT",
+          periods: "6 tiết (10 lệnh)",
+          weight: "23.1%",
+          qItems: [
+            { txt: "TN 14, 15", lvl: "nb" },
+            { txt: "ĐS 3a,3b,3c", lvl: "nb" },
+            { txt: "ĐS 3d", lvl: "vd" },
+            { txt: "ĐS 4a,4b,4c", lvl: "nb" },
+            { txt: "ĐS 4d", lvl: "vdc" }
+          ],
+          focus: "Đẳng nhiệt pV = const (STEM Boyle), đẳng áp V/T = const, đẳng tích; pV/T = const & Clapeyron pV = nRT; đọc đồ thị đẳng quá trình; ĐS 4d: bơm khí, bình chứa, khí cầu."
+        },
+        {
+          id: "ps_6",
+          lessons: "Bài 12 — Áp suất ĐHPT & Động năng phân tử khí",
+          periods: "2 tiết (3 lệnh)",
+          weight: "7.7%",
+          qItems: [
+            { txt: "TN 16, 17", lvl: "nb" },
+            { txt: "TLN 5", lvl: "vd" }
+          ],
+          focus: "p = (1/3)nmv² (n = N/V là mật độ phân tử), hằng số Boltzmann k = R/N_A, động năng tịnh tiến TB Wđ = (3/2)kT; tính p, n, Wđ và tốc độ căn quân phương v_rms."
+        },
+        {
+          id: "ps_7",
+          lessons: "Bài 13 — Bài tập tổng hợp Khí lí tưởng",
+          periods: "2 tiết (2 lệnh)",
+          weight: "7.7%",
+          qItems: [
+            { txt: "TN 18", lvl: "vd" },
+            { txt: "TLN 6", lvl: "vdc" }
+          ],
+          focus: "TN 18: áp dụng pV/T = const, pV = nRT. TLN 6 (VDC): tổng hợp các định luật chất khí, PT trạng thái và mô hình ĐHPT qua nhiều giai đoạn thực tế."
+        }
+      ];
+
+      function renderPhysSpec() {
+        var tbody = document.getElementById("physSpecBody");
+        var progEl = document.getElementById("physSpecProg");
+        if (!tbody || !progEl) return;
+        var doneCnt = 0;
+        var html = "";
+        PHYS_SPEC_CLUSTERS.forEach(function (c) {
+          var isDone = !!physSpecDone[c.id];
+          if (isDone) doneCnt++;
+          var pills = c.qItems.map(function (q) {
+            var cls = "spec-qpill" + (q.lvl === "vd" ? " q-vd" : (q.lvl === "vdc" ? " q-vdc" : ""));
+            return '<span class="' + cls + '">' + q.txt + '</span>';
+          }).join("");
+          html +=
+            '<tr class="' + (isDone ? "spec-mastered" : "") + '">' +
+              '<td><input type="checkbox" class="study-check" style="margin:0;" aria-label="Đánh dấu đã chắc ' + c.lessons + '" data-phys-spec="' + c.id + '"' + (isDone ? " checked" : "") + ' /></td>' +
+              '<td><div class="spec-lesson-title" style="font-weight:700; color:var(--s-ink-primary);">' + c.lessons + '</div><div class="tabular" style="font-size:11.5px; color:var(--s-ink-muted); margin-top:2px;">' + c.periods + '</div></td>' +
+              '<td class="tabular" style="font-weight:700; color:var(--sub-ly-ink);">' + c.weight + '</td>' +
+              '<td>' + pills + '</td>' +
+              '<td style="color:var(--s-ink-secondary);">' + c.focus + '</td>' +
+            '</tr>';
+        });
+        tbody.innerHTML = html;
+        progEl.textContent = doneCnt + "/" + PHYS_SPEC_CLUSTERS.length + " cụm đã chắc";
+      }
 
       SUBJECT_SCORES.forEach(function (s) {
         if (!s.locked && typeof scores[s.id] === "number") s.ck = scores[s.id];
@@ -3529,6 +3903,18 @@
         this.classList.toggle("active", hideDone);
         renderSchedule(false);
       });
+
+      function jumpToCurrentSession() {
+        selectDay(matchedToday);
+        setTimeout(function () {
+          var nowRow = document.querySelector(".study-entry.is-now");
+          if (nowRow && nowRow.scrollIntoView) {
+            nowRow.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 60);
+        showToast("Đã mở trang Hôm nay");
+      }
+      document.getElementById("btnJumpToday").addEventListener("click", jumpToCurrentSession);
       document.getElementById("searchInput").addEventListener("input", function () {
         searchQuery = this.value || "";
         renderSchedule(false);
@@ -3678,11 +4064,188 @@
       nLy.addEventListener("input", saveNotes);
       nHoa.addEventListener("input", saveNotes);
 
+      // Physics 40-prompt Blueprint Mastery Checklist
+      document.getElementById("physSpecBody").addEventListener("change", function (e) {
+        var cb = e.target.closest("[data-phys-spec]");
+        if (!cb) return;
+        var id = cb.getAttribute("data-phys-spec");
+        if (cb.checked) { physSpecDone[id] = true; sparkOnCheck(cb); }
+        else { delete physSpecDone[id]; }
+        save(KEY_PHYS_SPEC, physSpecDone);
+        renderPhysSpec();
+      });
+
+      // ==================== PRACTICE EXAM PACING STOPWATCH ====================
+      var PACER_CONFIGS = {
+        35: {
+          label: "Lý ép tốc 35p",
+          idleHint: "18 MCQ → 4 Đ/S → 6 TLN",
+          stages: [
+            { untilElapsed: 9 * 60,  title: "Chặng 1/4: 18 câu MCQ", sub: "Mốc 0–9p (<30s/câu)" },
+            { untilElapsed: 23 * 60, title: "Chặng 2/4: 4 câu Đúng/Sai", sub: "Mốc 9–23p (soi dấu & °C/K)" },
+            { untilElapsed: 32 * 60, title: "Chặng 3/4: 6 câu TLN", sub: "Làm TLN 1, 3, 5 trước!" },
+            { untilElapsed: 35 * 60, title: "Chặng 4/4: Soát đơn vị", sub: "3p cuối rà kg, m³, Pa, K" }
+          ]
+        },
+        45: {
+          label: "Đề chuẩn 45p",
+          idleHint: "11p MCQ | 17p Đ/S | 12p TLN",
+          stages: [
+            { untilElapsed: 11 * 60, title: "Chặng 1/4: Phần I MCQ", sub: "Mốc 0–11p (câu kẹt bỏ qua)" },
+            { untilElapsed: 28 * 60, title: "Chặng 2/4: 16 ý Đúng/Sai", sub: "Mốc 11–28p (giữ trọn 4.0đ)" },
+            { untilElapsed: 40 * 60, title: "Chặng 3/4: 6 câu TLN", sub: "Ưu tiên câu VD trước VDC" },
+            { untilElapsed: 45 * 60, title: "Chặng 4/4: Soát phiếu", sub: "5p cuối kiểm tra tô & làm tròn" }
+          ]
+        },
+        60: {
+          label: "Tiếng Anh 60p",
+          idleHint: "Nghe | Cloze | Xếp câu | Đọc",
+          stages: [
+            { untilElapsed: 10 * 60, title: "Part A: Listening (6 câu)", sub: "Mốc 0–10p (chú ý phủ định)" },
+            { untilElapsed: 24 * 60, title: "Part B: 11 câu Cloze", sub: "Mốc 10–24p (Ads & Leaflet)" },
+            { untilElapsed: 33 * 60, title: "Part D: 5 câu Sắp xếp", sub: "Mốc 24–33p (ăn chắc 1.25đ)" },
+            { untilElapsed: 53 * 60, title: "Part C: 10 câu Reading", sub: "Mốc 33–53p (20p đọc sâu)" },
+            { untilElapsed: 60 * 60, title: "7p cuối: Soát 32 câu", sub: "Không để sót ô tô chì" }
+          ]
+        },
+        90: {
+          label: "Toán / Văn 90p",
+          idleHint: "18p MCQ | 30p Đ/S | 32p TLN",
+          stages: [
+            { untilElapsed: 18 * 60, title: "Toán MCQ / Văn Đọc hiểu", sub: "Mốc 0–18p (Văn tối đa 33p)" },
+            { untilElapsed: 48 * 60, title: "Toán 4 Đ/S / Văn Lập dàn ý", sub: "Mốc 18–48p (Văn qua Viết ở 35p)" },
+            { untilElapsed: 80 * 60, title: "Toán 6 TLN / Văn Viết bài", sub: "Thống kê → Đạo hàm → Oxyz" },
+            { untilElapsed: 90 * 60, title: "10p cuối: Soát phiếu & STO", sub: "Kiểm căn phương sai & làm tròn" }
+          ]
+        }
+      };
+
+      var pacerMin = 35;
+      var pacerTotalSec = 35 * 60;
+      var pacerRemSec = 35 * 60;
+      var pacerRunning = false;
+      var pacerInterval = null;
+
+      function playCasioBeep() {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          [0, 0.18].forEach(function (offset) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "square";
+            osc.frequency.value = 2048;
+            gain.gain.setValueAtTime(0.035, ctx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + offset + 0.11);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + offset);
+            osc.stop(ctx.currentTime + offset + 0.12);
+          });
+        } catch (e) {}
+      }
+
+      function renderPacerUi() {
+        var cfg = PACER_CONFIGS[pacerMin] || PACER_CONFIGS[35];
+        var m = Math.floor(pacerRemSec / 60);
+        var s = pacerRemSec % 60;
+        var digEl = document.getElementById("pacerDigits");
+        var stgEl = document.getElementById("pacerStage");
+        var filEl = document.getElementById("pacerFill");
+        var metaEl = document.getElementById("pacerMetaLbl");
+        var togBtn = document.getElementById("btnPacerToggle");
+        if (!digEl) return;
+
+        metaEl.textContent = cfg.label;
+        digEl.textContent = pad2(m) + ":" + pad2(s);
+        digEl.classList.toggle("running", pacerRunning && pacerRemSec > 300);
+        digEl.classList.toggle("urgent", pacerRemSec > 0 && pacerRemSec <= 300);
+        var pct = pacerTotalSec > 0 ? Math.max(0, (pacerRemSec / pacerTotalSec) * 100) : 0;
+        filEl.style.width = pct.toFixed(1) + "%";
+        filEl.style.background = (pacerRemSec <= 300 && pacerRemSec > 0) ? "var(--s-danger)" : "var(--s-accent)";
+
+        if (!pacerRunning && pacerRemSec === pacerTotalSec) {
+          stgEl.innerHTML = 'Sẵn sàng<br><span style="color:var(--s-ink-muted); font-size:11px;">' + cfg.idleHint + '</span>';
+          togBtn.textContent = "Bắt đầu bấm giờ";
+        } else if (pacerRemSec === 0) {
+          stgEl.innerHTML = '<strong style="color:var(--s-danger);">Hết giờ làm bài</strong><br><span style="color:var(--s-ink-muted); font-size:11px;">Dừng bút & chấm điểm</span>';
+          togBtn.textContent = "Chạy lại";
+        } else {
+          var elapsed = pacerTotalSec - pacerRemSec;
+          var curStage = cfg.stages[cfg.stages.length - 1];
+          for (var i = 0; i < cfg.stages.length; i++) {
+            if (elapsed < cfg.stages[i].untilElapsed) { curStage = cfg.stages[i]; break; }
+          }
+          stgEl.innerHTML = '<strong style="color:var(--s-ink-primary);">' + curStage.title + '</strong><br><span style="color:var(--s-ink-muted); font-size:11px;">' + curStage.sub + '</span>';
+          togBtn.textContent = pacerRunning ? "Tạm dừng" : "Tiếp tục";
+        }
+      }
+
+      document.querySelectorAll("[data-pacer-min]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          clearInterval(pacerInterval);
+          pacerRunning = false;
+          pacerMin = parseInt(btn.getAttribute("data-pacer-min"), 10);
+          pacerTotalSec = pacerMin * 60;
+          pacerRemSec = pacerTotalSec;
+          document.querySelectorAll("[data-pacer-min]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          renderPacerUi();
+        });
+      });
+
+      document.getElementById("btnPacerToggle").addEventListener("click", function () {
+        if (pacerRemSec === 0) pacerRemSec = pacerTotalSec;
+        pacerRunning = !pacerRunning;
+        clearInterval(pacerInterval);
+        if (pacerRunning) {
+          pacerInterval = setInterval(function () {
+            if (pacerRemSec > 0) {
+              pacerRemSec--;
+              renderPacerUi();
+              if (pacerRemSec === 0) {
+                pacerRunning = false;
+                clearInterval(pacerInterval);
+                playCasioBeep();
+                renderPacerUi();
+                showToast("Hết giờ làm đề — dừng bút soát phiếu & đơn vị!");
+              }
+            }
+          }, 1000);
+        }
+        renderPacerUi();
+      });
+
+      document.getElementById("btnPacerReset").addEventListener("click", function () {
+        clearInterval(pacerInterval);
+        pacerRunning = false;
+        pacerRemSec = pacerTotalSec;
+        renderPacerUi();
+      });
+
+      // Desktop Keyboard Shortcuts (ArrowLeft/Right days, 1-4 tabs, T jump today)
+      document.addEventListener("keydown", function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "1") switchTab("tab-schedule");
+        else if (e.key === "2") switchTab("tab-hsxs");
+        else if (e.key === "3") switchTab("tab-matrix");
+        else if (e.key === "4") switchTab("tab-tactics");
+        else if (e.key === "t" || e.key === "T") { switchTab("tab-schedule"); jumpToCurrentSession(); }
+        else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && viewMode === "focus" && document.getElementById("tab-schedule").classList.contains("active")) {
+          var curIdx = DAYS.findIndex(function (d) { return d.id === selectedDay; });
+          var nextIdx = curIdx + (e.key === "ArrowRight" ? 1 : -1);
+          if (nextIdx >= 0 && nextIdx < DAYS.length) selectDay(DAYS[nextIdx].id);
+        }
+      });
+
       // Init + Live 1-second Casio countdown ticker
       applyTheme(theme);
       renderMetaAndStrip(true);
       renderSchedule(false);
       renderHsxsCards();
+      renderPhysSpec();
+      renderPacerUi();
       setInterval(updateCasioLcd, 1000);
     })();
   </script>
