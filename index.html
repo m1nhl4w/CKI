@@ -1221,6 +1221,91 @@
       transition: background-color var(--p-dur-fast) ease, border-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease;
     }
     .flex-mini-btn:hover { background: var(--s-sheet-hover); border-color: var(--s-accent-bd); color: var(--s-accent); }
+    .flex-mini-btn.warn-hint { border-color: var(--sub-hoa-bd); color: var(--s-warn); background: var(--s-warn-soft); }
+    .flex-mini-btn.is-spinning .refresh-ico { animation: refreshSpin 460ms var(--p-ease-out); }
+    @keyframes refreshSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* 5-MINUTE DUAL TIME STEPPER PANEL IN TASK MODAL */
+    .time-stepper-box {
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      border-radius: var(--p-r-sm);
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .time-step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .time-step-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 7px 8px;
+      border-radius: 5px;
+      background: var(--s-sheet-bg);
+      border: 1px solid var(--s-border-subtle);
+    }
+    .time-step-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--s-ink-muted);
+      text-align: center;
+    }
+    .time-step-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .step5-btn {
+      min-width: 38px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 4px;
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      color: var(--s-ink-secondary);
+      font-family: var(--p-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease, border-color var(--p-dur-fast) ease;
+    }
+    .step5-btn:hover { background: var(--s-control-active); color: var(--s-accent); border-color: var(--s-accent-bd); }
+    .step5-btn:active { transform: scale(0.94); }
+    .time-step-val {
+      font-family: var(--p-font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--s-ink-primary);
+      text-align: center;
+      min-width: 46px;
+    }
+    .time-step-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.8px;
+      color: var(--s-ink-muted);
+    }
+    .entry-clock.clickable-clock {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 3px;
+      margin: -1px -3px;
+      transition: background-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease;
+    }
+    .entry-clock.clickable-clock:hover {
+      background: var(--s-accent-soft);
+      color: var(--s-accent);
+    }
 
     /* COMPACT CUTE UNDO / REDO PILL CAPSULE */
     .undo-capsule {
@@ -2112,13 +2197,95 @@
     .grade-subline { font-size: 12.5px; color: var(--s-ink-secondary); margin-top: 5px; }
     .grade-cols {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 6px 10px;
       font-size: 12.5px;
       color: var(--s-ink-muted);
       padding: 6px 10px;
       background: var(--s-sheet-bg);
       border-radius: 4px;
+    }
+    .grade-edit-tog {
+      padding: 2px 8px;
+      min-height: 24px;
+      border-radius: 4px;
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      color: var(--s-ink-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--p-dur-fast) ease, color var(--p-dur-fast) ease, border-color var(--p-dur-fast) ease;
+    }
+    .grade-edit-tog:hover, .grade-edit-tog.open {
+      background: var(--s-control-active);
+      border-color: var(--s-accent-bd);
+      color: var(--s-accent);
+    }
+    .grade-edit-drawer {
+      padding: 10px 10px;
+      border-radius: 5px;
+      background: var(--s-sheet-bg);
+      border: 1px dashed var(--s-border-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      animation: sheetFade 180ms var(--p-ease-out);
+    }
+    .tx-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .tx-pill-edit {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 4px;
+      border: 1px solid var(--s-border-mid);
+      background: var(--s-sheet-alt);
+      overflow: hidden;
+    }
+    .tx-num-in {
+      width: 50px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--s-ink-primary);
+      font-family: var(--p-font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 3px;
+      outline: none;
+    }
+    .tx-del-btn {
+      width: 22px;
+      height: 28px;
+      border: none;
+      border-left: 1px solid var(--s-border-subtle);
+      background: transparent;
+      color: var(--s-ink-muted);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+    .tx-del-btn:hover { background: var(--s-danger-soft); color: var(--s-danger); }
+    .gk-edit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--s-border-subtle);
+      font-size: 12.2px;
+      color: var(--s-ink-muted);
     }
 
     .ruler-gauge {
@@ -2621,6 +2788,7 @@
       .tool-desk-only { display: none; }
       .tool-mob-only { display: grid; }
       .form-grid-2 { grid-template-columns: 1fr; }
+      .time-step-grid { grid-template-columns: 1fr; }
       .trap-add-row { grid-template-columns: 1fr 1fr; }
       .trap-add-row .trap-text-in { grid-column: 1 / -1; }
       .trap-add-row .trap-add-btn { grid-column: 1 / -1; }
@@ -2924,6 +3092,7 @@
               <button type="button" class="btn" id="btnPresetDmt">Mục tiêu</button>
               <button type="button" class="btn" id="btnPresetTight">Vừa đủ 6 môn 9.0</button>
               <button type="button" class="btn" id="btnPresetRisk">Thử Địa 8.75</button>
+              <button type="button" class="btn btn-danger" id="btnResetScores">Khôi phục điểm gốc</button>
             </div>
             <span class="tabular" style="font-size:12px; color:var(--s-ink-muted);">ĐTB = (ΣTX + 2×GK + 3×CK) / (n + 5)</span>
           </div>
@@ -3524,7 +3693,7 @@
 
         <div class="form-grid-2">
           <div>
-            <label for="mClock" class="field-lbl">Khung giờ (VD: 21:30–22:30)</label>
+            <label for="mClock" class="field-lbl">Khung giờ (gõ hoặc bấm ±5p)</label>
             <input id="mClock" type="text" class="desk-input tabular" style="width:100%;" placeholder="21:30–22:30" />
           </div>
           <div>
@@ -3541,6 +3710,35 @@
               <option value="ielts">IELTS</option>
               <option value="fixed">Buffer / Nghỉ / Khác</option>
             </select>
+          </div>
+        </div>
+
+        <div class="time-stepper-box" aria-label="Chỉnh giờ nhanh bước 5 phút">
+          <div class="time-step-grid">
+            <div class="time-step-col">
+              <span class="time-step-lbl">Bắt đầu</span>
+              <div class="time-step-ctrl">
+                <button type="button" class="step5-btn" data-time-nudge="start" data-delta="-5" aria-label="Giảm giờ bắt đầu 5 phút">−5p</button>
+                <span id="mStartDisp" class="time-step-val">21:30</span>
+                <button type="button" class="step5-btn" data-time-nudge="start" data-delta="5" aria-label="Tăng giờ bắt đầu 5 phút">+5p</button>
+              </div>
+            </div>
+            <div class="time-step-col">
+              <span class="time-step-lbl">Kết thúc</span>
+              <div class="time-step-ctrl">
+                <button type="button" class="step5-btn" data-time-nudge="end" data-delta="-5" aria-label="Giảm giờ kết thúc 5 phút">−5p</button>
+                <span id="mEndDisp" class="time-step-val">22:30</span>
+                <button type="button" class="step5-btn" data-time-nudge="end" data-delta="5" aria-label="Tăng giờ kết thúc 5 phút">+5p</button>
+              </div>
+            </div>
+          </div>
+          <div class="time-step-foot">
+            <span>Thời lượng: <strong id="mDurDisp" class="tabular" style="color:var(--s-ink-primary);">60p</strong></span>
+            <div style="display:inline-flex; align-items:center; gap:5px;">
+              <span style="font-size:11px;">Dịch cả ca:</span>
+              <button type="button" class="step5-btn" data-time-nudge="both" data-delta="-5" style="height:24px; min-width:34px; font-size:11px;">−5p</button>
+              <button type="button" class="step5-btn" data-time-nudge="both" data-delta="5" style="height:24px; min-width:34px; font-size:11px;">+5p</button>
+            </div>
           </div>
         </div>
 
@@ -3912,17 +4110,19 @@
         { id: "tr_4", subj: "toan", type: "vdc",    text: "Làm tròn sớm ở bước trung gian 5 câu TLN (Đạo hàm, Oxyz) hoặc quên khai căn phương sai ra độ lệch chuẩn.", done: false }
       ];
 
-      var SUBJECT_SCORES = [
-        { id: "gdqp", name: "GDQP",      cls: "sub-fixed", tx: [9, 10],           gk: 9.0,  locked: true,  ck: 10.0, dmtCk: 10.0, tightCk: 10.0, reqText: "Đã chốt CK 10.0", note: "Suất 1/6" },
-        { id: "tin",  name: "Tin học",   cls: "sub-fixed", tx: [9.5, 10, 8.5],    gk: 9.5,  locked: true,  ck: 10.0, dmtCk: 10.0, tightCk: 10.0, reqText: "Đã chốt CK 10.0", note: "Suất 2/6" },
-        { id: "toan", name: "Toán học",  cls: "sub-toan",  tx: [8.8, 8.4, 10],    gk: 9.8,  locked: false, ck: 9.0,  dmtCk: 9.0,  tightCk: 8.5,  reqText: "CK ≥ 8.5 (ĐMT 9.0)", note: "Suất 3/6" },
-        { id: "anh",  name: "Tiếng Anh", cls: "sub-anh",   tx: [9, 9.5, 10, 10],  gk: 9.0,  locked: false, ck: 9.75, dmtCk: 9.75, tightCk: 8.25, reqText: "CK ≥ 8.25 (ĐMT 9.75)", note: "Suất 4/6" },
-        { id: "hoa",  name: "Hóa học",   cls: "sub-hoa",   tx: [6, 10],           gk: 9.5,  locked: false, ck: 9.25, dmtCk: 9.25, tightCk: 9.25, reqText: "Bắt buộc CK ≥ 9.25", note: "Suất 5/6 (Gắt)", critical: true },
-        { id: "dia",  name: "Địa lí",    cls: "sub-dia",   tx: [6, 9, 9],         gk: 9.8,  locked: false, ck: 9.5,  dmtCk: 9.5,  tightCk: 9.5,  reqText: "Bắt buộc CK ≥ 9.50", note: "Suất 6/6 (Rất gắt)", critical: true },
-        { id: "ly",   name: "Vật lí",    cls: "sub-ly",    tx: [5.5, 6, 9],       gk: 9.3,  locked: false, ck: 9.75, dmtCk: 9.75, tightCk: 9.5,  reqText: "Tối đa HK1: 8.6 (kéo HK2)", note: "Nền A01" },
-        { id: "van",  name: "Ngữ văn",   cls: "sub-van",   tx: [8.5, 7, 6.25, 9], gk: 7.75, locked: false, ck: 8.5,  dmtCk: 8.5,  tightCk: 4.0,  reqText: "An toàn ≥ 4.0 | ĐMT 8.5", note: "An toàn" },
-        { id: "su",   name: "Lịch sử",   cls: "sub-su",    tx: [8.5, 8.8, 9.8],   gk: 6.5,  locked: false, ck: 8.0,  dmtCk: 8.0,  tightCk: 4.0,  reqText: "An toàn ≥ 4.0 | ĐMT 8.0", note: "An toàn" }
+      var DEFAULT_SUBJECT_SCORES = [
+        { id: "gdqp", name: "GDQP",      cls: "sub-fixed", tx: [9, 10],           gk: 9.0,  ck: 10.0, dmtCk: 10.0, note: "Suất 1/6" },
+        { id: "tin",  name: "Tin học",   cls: "sub-fixed", tx: [9.5, 10, 8.5],    gk: 9.5,  ck: 10.0, dmtCk: 10.0, note: "Suất 2/6" },
+        { id: "toan", name: "Toán học",  cls: "sub-toan",  tx: [8.8, 8.4, 10],    gk: 9.8,  ck: 9.0,  dmtCk: 9.0,  note: "Suất 3/6" },
+        { id: "anh",  name: "Tiếng Anh", cls: "sub-anh",   tx: [9, 9.5, 10, 10],  gk: 9.0,  ck: 9.75, dmtCk: 9.75, note: "Suất 4/6" },
+        { id: "hoa",  name: "Hóa học",   cls: "sub-hoa",   tx: [6, 10],           gk: 9.5,  ck: 9.25, dmtCk: 9.25, note: "Suất 5/6 (Gắt)", critical: true },
+        { id: "dia",  name: "Địa lí",    cls: "sub-dia",   tx: [6, 9, 9],         gk: 9.8,  ck: 9.5,  dmtCk: 9.5,  note: "Suất 6/6 (Rất gắt)", critical: true },
+        { id: "ly",   name: "Vật lí",    cls: "sub-ly",    tx: [5.5, 6, 9],       gk: 9.3,  ck: 9.75, dmtCk: 9.75, note: "Nền A01" },
+        { id: "van",  name: "Ngữ văn",   cls: "sub-van",   tx: [8.5, 7, 6.25, 9], gk: 7.75, ck: 8.5,  dmtCk: 8.5,  note: "An toàn" },
+        { id: "su",   name: "Lịch sử",   cls: "sub-su",    tx: [8.5, 8.8, 9.8],   gk: 6.5,  ck: 8.0,  dmtCk: 8.0,  note: "An toàn" }
       ];
+      var SUBJECT_SCORES = deepClone(DEFAULT_SUBJECT_SCORES);
+      var openGradeEditors = {};
 
       // ==================== STATE MIGRATION (LEGACY v4/v6/v12/v13 -> v2_state) ====================
       var migratedFromLegacy = false;
@@ -4164,9 +4364,22 @@
         listEl.innerHTML = html;
       }
 
-      SUBJECT_SCORES.forEach(function (s) {
-        if (!s.locked && typeof scores[s.id] === "number") s.ck = scores[s.id];
-      });
+      function applySavedScoresToSubjects() {
+        SUBJECT_SCORES.forEach(function (s) {
+          var saved = scores[s.id];
+          if (typeof saved === "number" && !isNaN(saved)) {
+            s.ck = Math.max(0, Math.min(10, saved));
+          } else if (saved && typeof saved === "object") {
+            if (Array.isArray(saved.tx) && saved.tx.length > 0) {
+              var cleanTx = saved.tx.map(function (v) { return Math.max(0, Math.min(10, parseFloat(v))); }).filter(function (v) { return !isNaN(v); });
+              if (cleanTx.length > 0) s.tx = cleanTx;
+            }
+            if (typeof saved.gk === "number" && !isNaN(saved.gk)) s.gk = Math.max(0, Math.min(10, saved.gk));
+            if (typeof saved.ck === "number" && !isNaN(saved.ck)) s.ck = Math.max(0, Math.min(10, saved.ck));
+          }
+        });
+      }
+      applySavedScoresToSubjects();
 
       var nowInit = new Date();
       var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -4415,6 +4628,85 @@
         return movedTask.clock;
       }
 
+      // Reflow all flexible tasks in a day cleanly in visual order, preserving locked fixed classes/exams & sleep
+      function reflowDayClocks(day) {
+        if (!day || !Array.isArray(day.tasks)) return 0;
+        var pOrder = ["early", "morn", "noon", "aft", "eve", "late"];
+        var dayAnchors = [];
+        day.tasks.forEach(function (t) {
+          if (isTaskLocked(t)) {
+            var r = parseClockRange(t.clock, t.slot);
+            if (r) dayAnchors.push({ id: t.id, start: r.start, end: r.end });
+          }
+        });
+        dayAnchors.sort(function (a, b) { return a.start - b.start; });
+
+        // Snapshot flexible tasks grouped by original period BEFORE mutating slot/clock so each task runs once
+        var buckets = {};
+        pOrder.forEach(function (pKey) { buckets[pKey] = []; });
+        day.tasks.forEach(function (t) {
+          if (!isTaskLocked(t) && !t.isSleep) {
+            var k = buckets[t.slot] ? t.slot : "aft";
+            buckets[k].push(t);
+          }
+        });
+
+        var updatedCount = 0;
+        var runningCursor = 0;
+
+        pOrder.forEach(function (pKey) {
+          var flexInPeriod = buckets[pKey];
+          if (!flexInPeriod.length) return;
+
+          var bounds = PERIOD_BOUNDS[pKey] || PERIOD_BOUNDS.aft;
+          var validStarts = [];
+          flexInPeriod.forEach(function (t) {
+            var r = parseClockRange(t.clock, pKey);
+            if (r && r.start >= bounds.start - 45 && r.start <= bounds.end + 30) {
+              validStarts.push(r.start);
+            }
+          });
+          var pStart = validStarts.length ? Math.min.apply(null, validStarts) : bounds.start;
+          pStart = Math.round(pStart / 5) * 5;
+          var cursor = Math.max(runningCursor, pStart);
+
+          flexInPeriod.forEach(function (t) {
+            var dur = Math.max(5, Math.round(estimateTaskDuration(t) / 5) * 5);
+            var safe = false;
+            var guard = 0;
+            while (!safe && guard < 20) {
+              safe = true;
+              guard++;
+              for (var a = 0; a < dayAnchors.length; a++) {
+                var anc = dayAnchors[a];
+                if (cursor < anc.end && cursor + dur > anc.start) {
+                  cursor = Math.ceil((anc.end + 5) / 5) * 5;
+                  safe = false;
+                  break;
+                }
+              }
+            }
+            var newClock = formatMinutes(cursor) + "–" + formatMinutes(cursor + dur);
+            var newSlot = slotFromStartMin(cursor);
+            if (t.clock !== newClock || t.slot !== newSlot) updatedCount++;
+            t.clock = newClock;
+            t.slot = newSlot;
+            cursor = cursor + dur + 5;
+          });
+          runningCursor = cursor;
+        });
+
+        day.tasks.sort(function (a, b) {
+          var pa = pOrder.indexOf(a.slot), pb = pOrder.indexOf(b.slot);
+          if (pa !== pb) return pa - pb;
+          var ra = parseClockRange(a.clock, a.slot);
+          var rb = parseClockRange(b.clock, b.slot);
+          if (ra && rb) return ra.start - rb.start;
+          return 0;
+        });
+        return updatedCount;
+      }
+
       // ==================== TIME PARSER & OVERLAP DETECTOR ====================
       function parseClockRange(clockStr, slot) {
         if (!clockStr) return null;
@@ -4466,7 +4758,7 @@
       }
       function estimateTaskDuration(task) {
         var r = parseClockRange(task.clock, task.slot);
-        if (r && r.end - r.start >= 25 && r.end - r.start <= 180) return r.end - r.start;
+        if (r && r.end - r.start >= 5 && r.end - r.start <= 240) return r.end - r.start;
         if (task.subj === "toan") return 90;
         if (task.subj === "vact") return 50;
         if (task.papers >= 2) return 90;
@@ -4901,7 +5193,7 @@
                 '<div class="' + rowCls + '" style="--stagger-i:' + (staggerIdx++) + ';" data-row-day="' + day.id + '" data-row-slot="' + pKey + '" data-row-id="' + t.id + '"' + (!isLockedFixed ? ' draggable="true" data-drag-day="' + day.id + '" data-drag-id="' + t.id + '"' : '') + '>' +
                   '<input type="checkbox" id="' + chkId + '" class="study-check" data-task-id="' + t.id + '"' + (isDone ? ' checked' : '') + ' />' +
                   '<div class="entry-time-col">' +
-                    '<span class="entry-clock">' + escHtml(t.clock) + '</span>' +
+                    '<span class="entry-clock' + (!isLockedFixed ? ' clickable-clock' : '') + '"' + (!isLockedFixed ? ' data-edit-task="' + t.id + '" data-day-id="' + day.id + '" title="Bấm để chỉnh giờ (±5p) hoặc dời ca"' : '') + '>' + escHtml(t.clock) + '</span>' +
                     paperTxt +
                   '</div>' +
                   '<div class="entry-body">' +
@@ -4966,6 +5258,10 @@
               '</div>' +
               '<div class="page-flex-bar">' +
                 '<button type="button" class="flex-mini-btn" data-add-task="' + day.id + '">+ Thêm ca</button>' +
+                '<button type="button" class="flex-mini-btn' + (Object.keys(conflictMap).length > 0 ? ' warn-hint' : '') + '" data-refresh-clocks="' + day.id + '" title="Cập nhật lại khung giờ nối tiếp nhau theo thứ tự hiện tại (giữ nguyên ca cố định & ngủ)">' +
+                  '<svg class="refresh-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>' +
+                  'Xếp lại giờ' +
+                '</button>' +
                 '<button type="button" class="flex-mini-btn" data-gather-late="' + day.id + '" title="Đẩy toàn bộ ca tự học chưa tick của ngày này vào khay Chờ học bù">Gom ca trễ</button>' +
                 (BACKLOG.length > 0 ? '<button type="button" class="flex-mini-btn" data-scroll-backlog="1" style="border-color:var(--sub-hoa-bd); color:var(--sub-hoa-ink);">Chờ bù (' + BACKLOG.length + ')</button>' : '') +
                 '<span class="undo-capsule" role="group" aria-label="Hoàn tác và làm lại">' +
@@ -5136,9 +5432,52 @@
         document.getElementById("mCue").value = task.cue || "";
         document.getElementById("mIsMakeup").checked = (mode === "backlog") ? true : !!task.isMakeup;
         document.getElementById("mIsSleep").checked = !!task.isSleep;
+        syncTimeSteppersFromInput();
 
         modalEl.classList.add("open");
         setTimeout(function () { document.getElementById("mTitle").focus(); }, 60);
+      }
+
+      function syncTimeSteppersFromInput() {
+        var raw = document.getElementById("mClock").value || "";
+        var slot = document.getElementById("mSlot").value || "eve";
+        var r = parseClockRange(raw, slot);
+        var sEl = document.getElementById("mStartDisp");
+        var eEl = document.getElementById("mEndDisp");
+        var dEl = document.getElementById("mDurDisp");
+        if (!sEl || !eEl || !dEl) return;
+        if (!r) {
+          sEl.textContent = "--:--";
+          eEl.textContent = "--:--";
+          dEl.textContent = "--";
+          return;
+        }
+        sEl.textContent = formatMinutes(r.start);
+        eEl.textContent = formatMinutes(r.end);
+        dEl.textContent = (r.end - r.start) + "p";
+      }
+
+      function nudgeModalTime(which, deltaMin) {
+        var slot = document.getElementById("mSlot").value || "eve";
+        var raw = document.getElementById("mClock").value || "";
+        var r = parseClockRange(raw, slot) || { start: 1290, end: 1340 }; // default 21:30–22:20
+        var s = r.start;
+        var e = r.end;
+        if (which === "start") {
+          s = s + deltaMin;
+          if (s >= e - 5) e = s + 5;
+        } else if (which === "end") {
+          e = Math.max(s + 5, e + deltaMin);
+        } else if (which === "both") {
+          s = s + deltaMin;
+          e = e + deltaMin;
+        }
+        // Normalize wrap around 04:00 study-day boundary safely
+        while (s < 240) { s += 1440; e += 1440; }
+        while (s >= 1680) { s -= 1440; e -= 1440; }
+        document.getElementById("mClock").value = formatMinutes(s) + "–" + formatMinutes(e);
+        document.getElementById("mSlot").value = slotFromStartMin(s);
+        syncTimeSteppersFromInput();
       }
 
       function closeTaskModal() {
@@ -5146,12 +5485,34 @@
         modalCtx = null;
       }
 
-      // ==================== HSXS GRADEBOOK CALCULATOR ====================
+      // ==================== HSXS GRADEBOOK CALCULATOR (FULL EDITABLE TX / GK / CK) ====================
       function computeScore(s, ck) {
         var sum = 0;
         for (var i = 0; i < s.tx.length; i++) sum += s.tx[i];
         var raw = (sum + 2 * s.gk + 3 * ck) / (s.tx.length + 5);
         return { raw: raw, tbm: round1(raw) };
+      }
+      function minCkForTarget(s, targetTbm) {
+        for (var q = 0; q <= 40; q++) {
+          var ckVal = q * 0.25;
+          if (computeScore(s, ckVal).tbm >= targetTbm) return ckVal;
+        }
+        return null;
+      }
+      function dynamicReqText(s) {
+        var min9 = minCkForTarget(s, 9.0);
+        var min65 = minCkForTarget(s, 6.5);
+        var maxHk1 = computeScore(s, 10.0).tbm;
+        if (s.id === "ly" && min9 === null) {
+          return "Tối đa HK1: " + maxHk1.toFixed(1) + " (kéo HK2)";
+        }
+        if (s.id === "hoa" || s.id === "dia") {
+          return min9 !== null ? ("Bắt buộc CK ≥ " + min9.toFixed(2)) : ("Tối đa HK1: " + maxHk1.toFixed(1) + " (thiếu 9.0)");
+        }
+        if (s.id === "van" || s.id === "su") {
+          return "An toàn ≥ " + (min65 !== null ? min65.toFixed(2) : "—") + (min9 !== null ? (" | 9.0: ≥ " + min9.toFixed(2)) : "");
+        }
+        return min9 !== null ? ("Cần CK ≥ " + min9.toFixed(2) + " để ≥ 9.0") : ("Tối đa HK1: " + maxHk1.toFixed(1));
       }
       function minHk2ForNine(hk1) {
         for (var i = 50; i <= 100; i++) {
@@ -5161,10 +5522,9 @@
         return "> 10.0";
       }
       function scoreMeta(s, tbm) {
-        if (s.locked) return { html: '<span class="subj-chip sub-dia">Đã chốt ≥ 9.0</span>', color: "var(--s-ok)", isNine: true };
         if (tbm >= 9.0) return { html: '<span class="subj-chip sub-dia">Đạt ≥ 9.0</span>', color: "var(--s-ok)", isNine: true };
         if (tbm < 6.5)  return { html: '<span class="subj-chip sub-exam">Dưới 6.5</span>', color: "var(--s-danger)", isNine: false };
-        if (s.id === "toan" || s.id === "anh" || s.id === "hoa" || s.id === "dia") {
+        if (s.id === "toan" || s.id === "anh" || s.id === "hoa" || s.id === "dia" || s.id === "gdqp" || s.id === "tin") {
           return { html: '<span class="subj-chip sub-hoa">Thiếu 9.0</span>', color: "var(--s-warn)", isNine: false };
         }
         return { html: '<span class="subj-chip sub-toan">An toàn ≥ 6.5</span>', color: "var(--s-accent)", isNine: false };
@@ -5176,15 +5536,47 @@
           var r = computeScore(s, s.ck);
           var st = scoreMeta(s, r.tbm);
           var wPct = Math.min(100, Math.max(0, r.tbm * 10));
+          var isEdOpen = !!openGradeEditors[s.id];
 
-          var ctrlHtml = s.locked
-            ? '<div style="font-size:12.8px; color:var(--s-ink-muted); padding:4px 0;">Điểm CK1 đã chốt cố định: <strong>10.00</strong></div>'
-            : '<div style="display:flex; align-items:center; gap:8px;">' +
-                '<button type="button" class="mini-key" aria-label="Giảm điểm ' + s.name + '" data-step-id="' + s.id + '" data-dir="-1">−</button>' +
-                '<input type="range" class="score-slider" min="0" max="10" step="0.25" aria-label="Thanh kéo điểm CK1 ' + s.name + '" data-slider-id="' + s.id + '" value="' + s.ck + '" />' +
-                '<button type="button" class="mini-key" aria-label="Tăng điểm ' + s.name + '" data-step-id="' + s.id + '" data-dir="1">+</button>' +
-                '<input type="number" class="desk-input tabular" min="0" max="10" step="0.25" aria-label="Nhập điểm CK1 ' + s.name + '" data-ck-id="' + s.id + '" value="' + s.ck.toFixed(2) + '" style="width:66px; text-align:center; font-weight:700; padding:4px 5px;" />' +
+          var txEditorHtml = "";
+          if (isEdOpen) {
+            var txPills = s.tx.map(function (v, idx) {
+              return (
+                '<span class="tx-pill-edit">' +
+                  '<input type="number" class="tx-num-in" min="0" max="10" step="0.25" value="' + v + '" data-tx-subj="' + s.id + '" data-tx-idx="' + idx + '" aria-label="Điểm TX ' + (idx + 1) + ' môn ' + s.name + '" />' +
+                  (s.tx.length > 1 ? '<button type="button" class="tx-del-btn" data-tx-del-subj="' + s.id + '" data-tx-del-idx="' + idx + '" title="Xóa cột TX này" aria-label="Xóa cột TX">&times;</button>' : '') +
+                '</span>'
+              );
+            }).join("");
+
+            txEditorHtml =
+              '<div class="grade-edit-drawer">' +
+                '<div>' +
+                  '<div style="font-size:11.5px; font-weight:700; color:var(--s-ink-muted); margin-bottom:5px;">Các cột điểm TX (hệ số 1):</div>' +
+                  '<div class="tx-pills-wrap">' +
+                    txPills +
+                    '<button type="button" class="bk-btn smart" data-tx-add-subj="' + s.id + '">+ Thêm TX</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="gk-edit-row">' +
+                  '<span style="font-weight:700;">Điểm Giữa kỳ (hệ số 2):</span>' +
+                  '<div style="display:inline-flex; align-items:center; gap:5px;">' +
+                    '<button type="button" class="mini-key" data-gk-step="' + s.id + '" data-dir="-1" aria-label="Giảm điểm GK ' + s.name + '">−</button>' +
+                    '<input type="number" class="desk-input tabular" min="0" max="10" step="0.25" value="' + s.gk + '" data-gk-id="' + s.id + '" aria-label="Điểm GK ' + s.name + '" style="width:62px; min-height:28px; padding:2px 4px; text-align:center; font-weight:700;" />' +
+                    '<button type="button" class="mini-key" data-gk-step="' + s.id + '" data-dir="1" aria-label="Tăng điểm GK ' + s.name + '">+</button>' +
+                  '</div>' +
+                '</div>' +
               '</div>';
+          }
+
+          var ctrlHtml =
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<span style="font-size:11.5px; font-weight:700; color:var(--s-ink-muted); min-width:24px;">CK</span>' +
+              '<button type="button" class="mini-key" aria-label="Giảm điểm CK ' + s.name + '" data-step-id="' + s.id + '" data-dir="-1">−</button>' +
+              '<input type="range" class="score-slider" min="0" max="10" step="0.25" aria-label="Thanh kéo điểm CK1 ' + s.name + '" data-slider-id="' + s.id + '" value="' + s.ck + '" />' +
+              '<button type="button" class="mini-key" aria-label="Tăng điểm CK ' + s.name + '" data-step-id="' + s.id + '" data-dir="1">+</button>' +
+              '<input type="number" class="desk-input tabular" min="0" max="10" step="0.25" aria-label="Nhập điểm CK1 ' + s.name + '" data-ck-id="' + s.id + '" value="' + s.ck.toFixed(2) + '" style="width:64px; text-align:center; font-weight:700; padding:4px 5px;" />' +
+            '</div>';
 
           html +=
             '<article class="grade-slip ' + s.cls + (s.critical ? ' is-critical' : '') + '">' +
@@ -5195,7 +5587,7 @@
                     '<span class="subj-chip ' + s.cls + '">' + s.name + '</span>' +
                     '<span id="st_' + s.id + '">' + st.html + '</span>' +
                   '</div>' +
-                  '<div class="grade-subline">' + s.note + ' — ' + s.reqText + '</div>' +
+                  '<div id="subline_' + s.id + '" class="grade-subline">' + s.note + ' — ' + dynamicReqText(s) + '</div>' +
                 '</div>' +
                 '<div id="tbm_' + s.id + '" class="grade-score-col">' +
                   '<div class="grade-tbm' + (st.isNine ? ' circled' : '') + '" style="color:' + st.color + ';">' + r.tbm.toFixed(1) + '</div>' +
@@ -5203,9 +5595,10 @@
                 '</div>' +
               '</div>' +
               '<div class="grade-cols tabular">' +
-                '<span>TX: <strong style="color:var(--s-ink-primary);">' + s.tx.join(", ") + '</strong></span>' +
-                '<span>GK: <strong style="color:var(--s-ink-primary);">' + s.gk + '</strong></span>' +
+                '<span id="cols_' + s.id + '">TX: <strong style="color:var(--s-ink-primary);">' + s.tx.join(", ") + '</strong> | GK: <strong style="color:var(--s-ink-primary);">' + s.gk + '</strong></span>' +
+                '<button type="button" class="grade-edit-tog' + (isEdOpen ? ' open' : '') + '" data-toggle-grade-edit="' + s.id + '">' + (isEdOpen ? 'Xong' : 'Sửa TX/GK') + '</button>' +
               '</div>' +
+              txEditorHtml +
               '<div class="ruler-gauge">' +
                 '<div id="gfill_' + s.id + '" class="ruler-gauge-fill" style="width:' + wPct + '%; background:' + st.color + ';"></div>' +
                 '<div class="gauge-notch" style="left:65%; background:var(--s-warn);"></div>' +
@@ -5229,9 +5622,13 @@
         var elTbm = document.getElementById("tbm_" + id);
         var elSt  = document.getElementById("st_" + id);
         var elGf  = document.getElementById("gfill_" + id);
+        var elSub = document.getElementById("subline_" + id);
+        var elCol = document.getElementById("cols_" + id);
         if (elTbm) elTbm.innerHTML = '<div class="grade-tbm' + (st.isNine ? ' circled' : '') + '" style="color:' + st.color + ';">' + r.tbm.toFixed(1) + '</div><div class="grade-raw">Thô ' + r.raw.toFixed(2) + '</div>';
         if (elSt) elSt.innerHTML = st.html;
         if (elGf) { elGf.style.width = wPct + "%"; elGf.style.background = st.color; }
+        if (elSub) elSub.textContent = s.note + " — " + dynamicReqText(s);
+        if (elCol) elCol.innerHTML = 'TX: <strong style="color:var(--s-ink-primary);">' + s.tx.join(", ") + '</strong> | GK: <strong style="color:var(--s-ink-primary);">' + s.gk + '</strong>';
         refreshHsxsKpis(true);
       }
 
@@ -5282,11 +5679,20 @@
         var critEl = document.getElementById("kpiCritical");
         critEl.textContent = "Hóa " + hoaVal.toFixed(1) + " / Địa " + diaVal.toFixed(1);
         critEl.style.color = (hoaVal >= 9.0 && diaVal >= 9.0) ? "var(--s-ok)" : "var(--s-warn)";
+        var hoaS = SUBJECT_SCORES.find(function (x) { return x.id === "hoa"; });
+        var diaS = SUBJECT_SCORES.find(function (x) { return x.id === "dia"; });
+        if (critEl.nextElementSibling && hoaS && diaS) {
+          var mH = minCkForTarget(hoaS, 9.0);
+          var mD = minCkForTarget(diaS, 9.0);
+          critEl.nextElementSibling.textContent = "Cần CK ≥ 9.0: Hóa " + (mH !== null ? mH.toFixed(2) : ">10") + " | Địa " + (mD !== null ? mD.toFixed(2) : ">10");
+        }
       }
 
       function persistScores() {
         var out = {};
-        SUBJECT_SCORES.forEach(function (s) { if (!s.locked) out[s.id] = s.ck; });
+        SUBJECT_SCORES.forEach(function (s) {
+          out[s.id] = { tx: s.tx.slice(), gk: s.gk, ck: s.ck };
+        });
         scores = out;
         persistState();
       }
@@ -5432,6 +5838,30 @@
         var addBtn = e.target.closest("[data-add-task]");
         if (addBtn) {
           openTaskModal("add", addBtn.getAttribute("data-add-task"), null);
+          return;
+        }
+
+        var refBtn = e.target.closest("[data-refresh-clocks]");
+        if (refBtn) {
+          var rDayId = refBtn.getAttribute("data-refresh-clocks");
+          var rDay = DAYS.find(function (d) { return d.id === rDayId; });
+          if (rDay) {
+            pushUndo("Xếp lại giờ trong ngày");
+            var changed = reflowDayClocks(rDay);
+            persistState();
+            renderMetaAndStrip(false);
+            renderSchedule(false);
+            var liveBtn = document.querySelector('[data-refresh-clocks="' + rDayId + '"]');
+            if (liveBtn) {
+              liveBtn.classList.remove("is-spinning");
+              void liveBtn.offsetWidth;
+              liveBtn.classList.add("is-spinning");
+            }
+            var remConf = Object.keys(findConflictsForDay(rDay)).length;
+            showToast(changed > 0
+              ? ("Đã xếp lại giờ cho " + changed + " ca" + (remConf === 0 ? " (hết trùng giờ)" : " (" + remConf + " ca còn chạm giờ ngủ)"))
+              : "Khung giờ trong ngày đã nối tiếp gọn gàng");
+          }
           return;
         }
 
@@ -5647,7 +6077,17 @@
         var curClock = document.getElementById("mClock").value;
         var dummy = { id: modalCtx.taskId || "__tmp__", clock: curClock, slot: tgtSlot, subj: document.getElementById("mSubj").value, papers: parseInt(document.getElementById("mPapers").value, 10) || 0 };
         var suggestedClock = assignSmartDropTime(dObj, dummy, tgtSlot, null, "after");
-        if (suggestedClock) document.getElementById("mClock").value = suggestedClock;
+        if (suggestedClock) {
+          document.getElementById("mClock").value = suggestedClock;
+          syncTimeSteppersFromInput();
+        }
+      });
+
+      document.getElementById("mClock").addEventListener("input", syncTimeSteppersFromInput);
+      modalEl.addEventListener("click", function (e) {
+        var nb = e.target.closest("[data-time-nudge]");
+        if (!nb) return;
+        nudgeModalTime(nb.getAttribute("data-time-nudge"), parseInt(nb.getAttribute("data-delta"), 10));
       });
 
       document.getElementById("btnApplySmartMove").addEventListener("click", function () {
@@ -5683,12 +6123,13 @@
           : removeTaskFromDay(modalCtx.dayId, modalCtx.taskId);
         if (!t) { undoStack.pop(); return; }
         t.isMakeup = true;
+        assignSmartDropTime(nextDay, t, t.slot, null, "after");
         insertTaskIntoDay(nextDay.id, t, null);
         justMovedId = t.id;
         persistState();
         closeTaskModal();
         selectDay(nextDay.id);
-        showToast("Đã dời sang " + fmtDayShort(nextDay));
+        showToast("Đã dời sang " + fmtDayShort(nextDay) + " (" + t.clock + ")");
       });
 
       document.getElementById("btnPushToBacklog").addEventListener("click", function () {
@@ -5849,6 +6290,36 @@
       });
 
       document.getElementById("hsxsCardsGrid").addEventListener("input", function (e) {
+        // 1. Editable TX column
+        var txIn = e.target.closest("[data-tx-subj]");
+        if (txIn) {
+          var sid = txIn.getAttribute("data-tx-subj");
+          var tidx = parseInt(txIn.getAttribute("data-tx-idx"), 10);
+          var tv = parseFloat(txIn.value);
+          if (isNaN(tv)) return;
+          tv = Math.max(0, Math.min(10, Math.round(tv * 100) / 100));
+          var ts = SUBJECT_SCORES.find(function (x) { return x.id === sid; });
+          if (!ts || tidx < 0 || tidx >= ts.tx.length) return;
+          ts.tx[tidx] = tv;
+          persistScores();
+          updateScoreCard(sid);
+          return;
+        }
+        // 2. Editable GK input
+        var gkIn = e.target.closest("[data-gk-id]");
+        if (gkIn) {
+          var gid = gkIn.getAttribute("data-gk-id");
+          var gv = parseFloat(gkIn.value);
+          if (isNaN(gv)) return;
+          gv = Math.max(0, Math.min(10, Math.round(gv * 100) / 100));
+          var gs = SUBJECT_SCORES.find(function (x) { return x.id === gid; });
+          if (!gs) return;
+          gs.gk = gv;
+          persistScores();
+          updateScoreCard(gid);
+          return;
+        }
+        // 3. CK slider or number input
         var sl = e.target.closest("[data-slider-id]");
         var inp = e.target.closest("[data-ck-id]");
         var id = sl ? sl.getAttribute("data-slider-id") : (inp ? inp.getAttribute("data-ck-id") : null);
@@ -5857,7 +6328,7 @@
         if (isNaN(v)) return;
         v = Math.max(0, Math.min(10, v));
         var s = SUBJECT_SCORES.find(function (x) { return x.id === id; });
-        if (!s || s.locked) return;
+        if (!s) return;
         s.ck = v;
         persistScores();
         if (sl) {
@@ -5871,12 +6342,58 @@
       });
 
       document.getElementById("hsxsCardsGrid").addEventListener("click", function (e) {
+        var togBtn = e.target.closest("[data-toggle-grade-edit]");
+        if (togBtn) {
+          var tid = togBtn.getAttribute("data-toggle-grade-edit");
+          openGradeEditors[tid] = !openGradeEditors[tid];
+          renderHsxsCards();
+          return;
+        }
+        var addTxBtn = e.target.closest("[data-tx-add-subj]");
+        if (addTxBtn) {
+          var aid = addTxBtn.getAttribute("data-tx-add-subj");
+          var as = SUBJECT_SCORES.find(function (x) { return x.id === aid; });
+          if (!as) return;
+          as.tx.push(9.0);
+          openGradeEditors[aid] = true;
+          persistScores();
+          renderHsxsCards();
+          var inputs = document.querySelectorAll('[data-tx-subj="' + aid + '"]');
+          if (inputs.length) { inputs[inputs.length - 1].focus(); inputs[inputs.length - 1].select(); }
+          showToast("Đã thêm cột TX cho " + as.name);
+          return;
+        }
+        var delTxBtn = e.target.closest("[data-tx-del-subj]");
+        if (delTxBtn) {
+          var did = delTxBtn.getAttribute("data-tx-del-subj");
+          var didx = parseInt(delTxBtn.getAttribute("data-tx-del-idx"), 10);
+          var ds = SUBJECT_SCORES.find(function (x) { return x.id === did; });
+          if (!ds || ds.tx.length <= 1) return;
+          ds.tx.splice(didx, 1);
+          persistScores();
+          renderHsxsCards();
+          showToast("Đã xóa cột TX môn " + ds.name);
+          return;
+        }
+        var gkStepBtn = e.target.closest("[data-gk-step]");
+        if (gkStepBtn) {
+          var gkid = gkStepBtn.getAttribute("data-gk-step");
+          var gdir = parseInt(gkStepBtn.getAttribute("data-dir"), 10);
+          var gks = SUBJECT_SCORES.find(function (x) { return x.id === gkid; });
+          if (!gks) return;
+          gks.gk = Math.max(0, Math.min(10, Math.round((gks.gk + gdir * 0.25) * 100) / 100));
+          persistScores();
+          var gEl = document.querySelector('[data-gk-id="' + gkid + '"]');
+          if (gEl) gEl.value = gks.gk;
+          updateScoreCard(gkid);
+          return;
+        }
         var btn = e.target.closest("[data-step-id]");
         if (!btn) return;
         var id = btn.getAttribute("data-step-id");
         var dir = parseInt(btn.getAttribute("data-dir"), 10);
         var s = SUBJECT_SCORES.find(function (x) { return x.id === id; });
-        if (!s || s.locked) return;
+        if (!s) return;
         s.ck = Math.max(0, Math.min(10, Math.round((s.ck + dir * 0.25) * 100) / 100));
         persistScores();
         var nEl = document.querySelector('[data-ck-id="' + id + '"]');
@@ -5887,16 +6404,50 @@
       });
 
       document.getElementById("btnPresetDmt").addEventListener("click", function () {
-        SUBJECT_SCORES.forEach(function (s) { if (!s.locked) s.ck = s.dmtCk; });
+        SUBJECT_SCORES.forEach(function (s) { s.ck = s.dmtCk; });
         persistScores(); renderHsxsCards(); showToast("Đã nạp kịch bản ĐMT tối ưu");
       });
       document.getElementById("btnPresetTight").addEventListener("click", function () {
-        SUBJECT_SCORES.forEach(function (s) { if (!s.locked) s.ck = s.tightCk; });
-        persistScores(); renderHsxsCards(); showToast("Đã nạp mốc tối thiểu 6 suất 9.0");
+        SUBJECT_SCORES.forEach(function (s) {
+          if (s.id === "gdqp" || s.id === "tin") s.ck = 10.0;
+          else if (s.id === "toan" || s.id === "anh" || s.id === "hoa" || s.id === "dia") {
+            var m9 = minCkForTarget(s, 9.0);
+            s.ck = m9 !== null ? m9 : 10.0;
+          } else if (s.id === "ly") {
+            s.ck = 9.5;
+          } else {
+            var m65 = minCkForTarget(s, 6.5);
+            s.ck = m65 !== null ? m65 : 4.0;
+          }
+        });
+        persistScores(); renderHsxsCards(); showToast("Đã nạp mốc CK tối thiểu theo điểm TX/GK hiện tại");
       });
       document.getElementById("btnPresetRisk").addEventListener("click", function () {
-        SUBJECT_SCORES.forEach(function (s) { if (!s.locked) s.ck = (s.id === "dia") ? 8.75 : s.dmtCk; });
+        SUBJECT_SCORES.forEach(function (s) { s.ck = (s.id === "dia") ? 8.75 : s.dmtCk; });
         persistScores(); renderHsxsCards(); showToast("Đang thử Địa xuống 8.75");
+      });
+
+      var resetScoresTimer = null;
+      var resetScoresBtn = document.getElementById("btnResetScores");
+      resetScoresBtn.addEventListener("click", function () {
+        if (!resetScoresBtn.classList.contains("confirming")) {
+          resetScoresBtn.classList.add("confirming");
+          resetScoresBtn.textContent = "Xác nhận đặt lại?";
+          clearTimeout(resetScoresTimer);
+          resetScoresTimer = setTimeout(function () {
+            resetScoresBtn.classList.remove("confirming");
+            resetScoresBtn.textContent = "Khôi phục điểm gốc";
+          }, 3500);
+        } else {
+          clearTimeout(resetScoresTimer);
+          resetScoresBtn.classList.remove("confirming");
+          resetScoresBtn.textContent = "Khôi phục điểm gốc";
+          SUBJECT_SCORES = deepClone(DEFAULT_SUBJECT_SCORES);
+          openGradeEditors = {};
+          persistScores();
+          renderHsxsCards();
+          showToast("Đã khôi phục toàn bộ điểm TX, GK, CK về bảng gốc");
+        }
       });
 
       // Structured Trap Log Events
